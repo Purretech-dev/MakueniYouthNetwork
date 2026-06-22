@@ -1,0 +1,229 @@
+{% extends 'layouts/base.twig' %}
+
+{% block title %}{{ site.name }}{% endblock %}
+{% block meta_description %}Youth-led civic engagement, leadership and education across Makueni County since 2014.{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal">
+      <span class="eyebrow">A movement since 2014</span>
+      <h1>Young people, <em>leading</em> the change <span class="ul">Makueni</span> deserves.</h1>
+      <p class="lead">We mobilize, collaborate, empower and transform youth to take their rightful place in decision-making — across governance, education and enterprise.</p>
+      <div class="hero-actions">
+        <a href="/programs" class="btn btn-green">Explore our programs</a>
+        <a href="/volunteer" class="btn btn-ghost">Join the network</a>
+      </div>
+      <div class="hero-tags">
+        <span class="tag"><b>Youth-owned.</b></span>
+        <span class="tag"><b>Youth-led.</b></span>
+        <span class="tag"><b>Youth-driven.</b></span>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-dots"></div>
+      <div class="hero-photo">
+        <img src="/assets/img/hero.jpg" alt="Makueni youth in a civic engagement forum" loading="lazy">
+      </div>
+      <div class="hero-badge">
+        <div class="n">10+</div>
+        <p>years building youth voice &amp; leadership in the county</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe">
+  <div class="wrap stats">
+    {% set _stats = stats|default([
+      {'value': '2014',  'label': 'Founded as a community-based organization'},
+      {'value': '3',     'label': 'Flagship programs across the county'},
+      {'value': '6+',    'label': 'Partner institutions & funders'},
+      {'value': '1000s', 'label': 'Young people reached & mobilized'}
+    ]) %}
+    {% for stat in _stats %}
+      <div class="stat reveal"><div class="n">{{ stat.value }}</div><p>{{ stat.label }}</p></div>
+    {% endfor %}
+  </div>
+</div>
+
+<section class="pad" id="programs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Our Programs</span>
+      <h2>Three ways we turn youth potential into power.</h2>
+      <p>Each program confronts a systemic barrier — and replaces it with skills, voice, and opportunity.</p>
+    </div>
+
+    {# Programs come from HomeController via Program::tree(). The fallbacks
+       below only fire on a fresh DB that hasn't been seeded yet. #}
+    {% set _programs = programs|default([
+      {'title': 'Advocacy & Civic Engagement',     'slug': 'advocacy-civic-engagement',     'summary': '', 'cover_image': null},
+      {'title': 'Leadership & Talent Development', 'slug': 'leadership-talent-development', 'summary': '', 'cover_image': null},
+      {'title': 'Education & Capacity Enhancement','slug': 'education-capacity-enhancement','summary': '', 'cover_image': null}
+    ]) %}
+
+    <div class="prog-grid">
+      {% for prog in _programs %}
+        <article class="prog reveal">
+          <div class="prog-img">
+            <span class="prog-num">{{ '%02d'|format(loop.index) }}</span>
+            {% if prog.cover_image %}
+              <img src="{{ prog.cover_image }}" alt="{{ prog.title }}" loading="lazy">
+            {% endif %}
+          </div>
+          <div class="prog-body">
+            <h3>{{ prog.title }}</h3>
+            <p>{{ prog.summary }}</p>
+            <a href="/programs/{{ prog.slug }}" class="prog-link">Explore program <span>→</span></a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="pad about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-visual reveal">
+      <div class="frame">
+        <img src="/assets/img/about.jpg" alt="Makueni Youth Network members" loading="lazy">
+      </div>
+      <div class="est"><b>10+</b><small>Years strong</small></div>
+    </div>
+    <div class="about-text reveal">
+      <span class="eyebrow">Who We Are</span>
+      <h2>A youth-led movement confronting systemic barriers.</h2>
+      <p>Makueni Youth Network CBO was founded in 2014 to build a movement of young people committed to driving positive change across social, educational, political and economic spaces.</p>
+      <p>We believe young people are transformative leaders. Our mission is to mobilize, collaborate, empower and transform youth to actively engage in decision-making — increasing representation and grassroots civic action.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pad vm-section" id="guides">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">What Guides Us</span>
+      <h2>Our mission, vision &amp; core values.</h2>
+      <p>Three simple statements anchor every program, partnership and policy we touch.</p>
+    </div>
+
+    <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="vmBannerClip" clipPathUnits="objectBoundingBox">
+          <path d="M0,0.08 C0,0.03 0.03,0 0.08,0 L0.92,0 C0.97,0 1,0.03 1,0.08 L1,0.78 L0.5,1 L0,0.78 Z"></path>
+        </clipPath>
+      </defs>
+    </svg>
+
+    <div class="vm-banner-grid">
+      <article class="vm-banner-card reveal">
+        <div class="vm-banner-icon vm-icon-blue" aria-hidden="true">🎯</div>
+        <h3>Our mission</h3>
+        <p>To enhance the purpose, rights and talents of young people as agents of change.</p>
+      </article>
+      <article class="vm-banner-card reveal">
+        <div class="vm-banner-icon vm-icon-amber" aria-hidden="true">👁️</div>
+        <h3>Our vision</h3>
+        <p>A just community where young people enjoy dignified lives.</p>
+      </article>
+      <article class="vm-banner-card reveal">
+        <div class="vm-banner-icon vm-icon-red" aria-hidden="true">🤝</div>
+        <h3>Our core values</h3>
+        <ul class="vm-values-list">
+          <li>Youth leadership</li>
+          <li>Collaboration</li>
+          <li>Empowerment</li>
+          <li>Transformation</li>
+          <li>Integrity</li>
+          <li>Inclusion</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="news">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Our Impact</span>
+      <h2>News, stories &amp; the change we are making.</h2>
+    </div>
+
+    {# Posts come from HomeController via Post::published(3). The fallback
+       is an empty list — the section just hides when there is no content. #}
+    {% set _posts = posts|default([]) %}
+
+    <div class="news-grid">
+      {% for post in _posts %}
+        {% set _date = post.published_at|date('d') %}
+        {% set _month = post.published_at|date('M') %}
+        <article class="news {{ loop.first ? 'feature' : '' }} reveal">
+          <div class="news-img">
+            <span class="news-date"><b>{{ _date }}</b><small>{{ _month }}</small></span>
+            {% if post.cover_image %}
+              <img src="{{ post.cover_image }}" alt="{{ post.title }}" loading="lazy">
+            {% endif %}
+          </div>
+          <div class="news-body">
+            <span class="news-cat">{{ post.category_name|default('News') }}</span>
+            <h3>{{ post.title }}</h3>
+            {% if loop.first and post.excerpt %}
+              <p>{{ post.excerpt }}</p>
+            {% endif %}
+            <a href="/impact/{{ post.slug }}" class="news-more">Read story →</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="pad partners">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Trusted Partners</span>
+      <h2>We don't do this alone.</h2>
+    </div>
+
+    {% set _partners = partners|default([
+      {'name': 'KCDF', 'logo': null, 'url': null},
+      {'name': 'Usawa Agenda', 'logo': null, 'url': null},
+      {'name': 'Zizi Afrique', 'logo': null, 'url': null},
+      {'name': 'Africa Voices', 'logo': null, 'url': null},
+      {'name': 'Poverty Eradication Network', 'logo': null, 'url': null},
+      {'name': 'EYC', 'logo': null, 'url': null}
+    ]) %}
+
+    <div class="logos">
+      {% for p in _partners %}
+        {% if p.url %}<a href="{{ p.url }}" class="logo-chip reveal" target="_blank" rel="noopener" title="{{ p.name }}">{% else %}<div class="logo-chip reveal">{% endif %}
+          {% if p.logo %}
+            <img src="{{ p.logo }}" alt="{{ p.name }}" loading="lazy">
+          {% else %}
+            {{ p.name }}
+          {% endif %}
+        {% if p.url %}</a>{% else %}</div>{% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="get-involved">
+  <div class="wrap">
+    <div class="cta reveal" id="cta">
+      <div>
+        <span class="eyebrow" style="color:var(--cream)">Get Involved</span>
+        <h2>Your support keeps youth at the decision table.</h2>
+        <p>Donate, volunteer your time, or partner with us. Every contribution funds civic training, mentorship and advocacy across Makueni County.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="/donate" class="btn btn-light">Donate now</a>
+        <a href="/volunteer" class="btn btn-amber">Volunteer with us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

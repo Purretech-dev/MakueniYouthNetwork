@@ -1,0 +1,27 @@
+<footer class="site-footer" id="footer">
+  <div class="wrap footer-top">
+    {% if site.logo %}
+      <div class="brand-logo-light"><img src="{{ site.logo }}" alt="{{ site.name }}" width="200" height="54" loading="lazy"></div>
+    {% else %}
+      <div class="brand"><span class="mark">M</span><span>{{ site.name }}</span></div>
+    {% endif %}
+    <div class="socials">
+      <a href="{{ site.facebook|default('#') }}" aria-label="Facebook">f</a>
+      <a href="{{ site.twitter|default('#') }}" aria-label="X">X</a>
+      <a href="{{ site.linkedin|default('#') }}" aria-label="LinkedIn">in</a>
+      <a href="{{ site.instagram|default('#') }}" aria-label="Instagram">ig</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="foot-bottom">
+      <span class="foot-copy">© {{ year }} {{ site.name }}. All rights reserved.</span>
+      <ul class="foot-links">
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact Us</a></li>
+        <li><a href="/visit-us">Visit Us</a></li>
+        <li><a href="/privacy-policy">Privacy Policy</a></li>
+        <li><a href="/terms-conditions">Terms &amp; Conditions</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
